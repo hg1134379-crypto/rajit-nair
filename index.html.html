@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr.Rajit Nair | AI &amp; ML Faculty</title>
+  <meta name="description" content="Rajit Nair — Faculty in Artificial Intelligence &amp; Machine Learning, Program Chair, AIML.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js")</script>
+  <style>
+
+:root{
+  --bg: #070d1f;
+  --bg-2: #142350;
+  --panel: #111b3a;
+  --panel-hi: #17234a;
+  --ink: #eef1fa;
+  --ink-dim: #9aa6c6;
+  --line: #243059;
+  --mint: #4be0b3;
+  --mint-soft: rgba(75,224,179,.12);
+  --iris: #8b8cff;
+  --glow: 0 0 0 1px rgba(75,224,179,.35), 0 12px 40px -12px rgba(75,224,179,.35);
+  --serif: 'Fraunces', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sans: 'Inter', system-ui, sans-serif;
+  --radius: 14px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; scroll-padding-top:72px; }
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(139,140,255,.14), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(75,224,179,.08), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{ color:inherit; text-decoration:none; }
+.wrap{ max-width:1100px; margin:0 auto; padding:0 28px; }
+section{ padding:104px 0; }
+:focus-visible{ outline:2px solid var(--mint); outline-offset:3px; border-radius:4px; }
+::selection{ background:var(--mint); color:#04251b; }
+
+/* progress bar */
+.progress{
+  position:fixed; top:0; left:0; height:3px; width:0; z-index:100;
+  background:linear-gradient(90deg, var(--mint), var(--iris));
+}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky; top:0; z-index:60;
+  transition:background .3s, border-color .3s, backdrop-filter .3s;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(7,13,31,.78);
+  backdrop-filter:blur(14px);
+  border-bottom-color:var(--line);
+}
+nav.wrap{ display:flex; align-items:center; justify-content:space-between; height:68px; }
+.brand{ font-family:var(--serif); font-weight:700; font-size:1.25rem; letter-spacing:.01em; }
+.brand span{ color:var(--mint); }
+.navlinks{ display:flex; gap:6px; }
+.navlinks a{
+  font-size:.92rem; color:var(--ink-dim);
+  padding:8px 14px; border-radius:999px; transition:color .2s, background .2s;
+}
+.navlinks a:hover{ color:var(--ink); }
+.navlinks a.active{ color:var(--mint); background:var(--mint-soft); }
+
+.navtoggle{
+  display:none; width:42px; height:42px; background:none; border:none; cursor:pointer;
+  flex-direction:column; justify-content:center; align-items:center; gap:5px;
+}
+.navtoggle span{ width:22px; height:2px; background:var(--ink); border-radius:2px; transition:transform .25s, opacity .25s; }
+.navtoggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.navtoggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.navtoggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+@media (max-width:760px){
+  .navtoggle{ display:flex; }
+  .navlinks{
+    position:absolute; top:68px; left:0; right:0;
+    flex-direction:column; gap:0;
+    background:rgba(12,21,48,.97); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding:8px 20px 18px;
+    max-height:0; overflow:hidden; opacity:0; pointer-events:none;
+    transition:opacity .25s;
+  }
+  .navlinks.open{ max-height:420px; opacity:1; pointer-events:auto; }
+  .navlinks a{ padding:14px 8px; border-radius:0; border-bottom:1px solid var(--line); }
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative; min-height:calc(100vh - 68px);
+  display:flex; align-items:center; overflow:hidden;
+  padding:60px 0 90px; margin-top:-68px; padding-top:130px;
+}
+#net{ position:absolute; inset:0; width:100%; height:100%; }
+.hero::after{ /* fade into next section */
+  content:''; position:absolute; left:0; right:0; bottom:0; height:140px;
+  background:linear-gradient(transparent, var(--bg)); pointer-events:none;
+}
+.hero-inner{ position:relative; z-index:2; width:100%; pointer-events:none;
+  display:grid; grid-template-columns:1.25fr .85fr; gap:56px; align-items:center; }
+@media (max-width:900px){ .hero-inner{ grid-template-columns:1fr; gap:40px; } }
+.hero-inner a, .hero-inner button, .profile{ pointer-events:auto; }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:.82rem; color:var(--mint);
+  border:1px solid rgba(75,224,179,.3); background:var(--mint-soft);
+  padding:7px 14px; border-radius:999px; margin-bottom:26px;
+}
+.eyebrow::before{
+  content:''; width:7px; height:7px; border-radius:50%; background:var(--mint);
+  box-shadow:0 0 0 0 rgba(75,224,179,.6); animation:ping 2s infinite;
+}
+@keyframes ping{ 70%{ box-shadow:0 0 0 9px rgba(75,224,179,0); } 100%{ box-shadow:0 0 0 0 rgba(75,224,179,0); } }
+
+h1.name{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(3rem, 7.5vw, 5.6rem); line-height:.98; letter-spacing:-.025em;
+  background:linear-gradient(100deg, #fff 30%, var(--mint) 70%, var(--iris));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  margin-bottom:22px;
+}
+.typed-line{ font-family:var(--serif); font-size:clamp(1.3rem, 3vw, 1.9rem); margin-bottom:18px; color:var(--ink); }
+.typed{ color:var(--mint); }
+.cursor{ color:var(--mint); animation:blink 1s steps(1) infinite; margin-left:2px; font-weight:400; }
+@keyframes blink{ 50%{ opacity:0; } }
+.role{ font-size:1.08rem; color:var(--ink-dim); max-width:56ch; margin-bottom:34px; }
+.role strong{ color:var(--ink); font-weight:600; }
+
+.hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+.btn{
+  font-family:var(--sans); font-size:.95rem; font-weight:600;
+  padding:14px 28px; border-radius:999px; border:1px solid transparent;
+  display:inline-block; cursor:pointer;
+  transition:transform .2s, box-shadow .2s, background .2s, color .2s, border-color .2s;
+}
+.btn:active{ transform:scale(.97); }
+.btn-primary{ background:var(--mint); color:#04251b; }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:var(--glow); }
+.btn-ghost{ border-color:var(--line); color:var(--ink); background:rgba(17,27,58,.5); }
+.btn-ghost:hover{ border-color:var(--mint); color:var(--mint); transform:translateY(-2px); }
+
+.hero-stats{ display:flex; gap:48px; margin-top:56px; flex-wrap:wrap; }
+.stat b{ font-family:var(--serif); font-size:2.2rem; font-weight:700; display:block; line-height:1.1; }
+.stat span{ font-size:.85rem; color:var(--ink-dim); }
+
+.scroll-hint{
+  position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:3;
+  width:24px; height:38px; border:2px solid var(--ink-dim); border-radius:14px;
+}
+.scroll-hint span{
+  position:absolute; top:7px; left:50%; width:4px; height:8px; margin-left:-2px;
+  background:var(--mint); border-radius:2px; animation:wheel 1.6s infinite;
+}
+@keyframes wheel{ 0%{ opacity:1; transform:translateY(0);} 100%{ opacity:0; transform:translateY(12px);} }
+@media (max-width:640px){ .scroll-hint{ display:none; } .hero-stats{ gap:28px; } }
+
+/* ============ SECTION HEADS ============ */
+.sec-head{ margin-bottom:52px; max-width:58ch; }
+.sec-head h2, .about h2, .contact h2{
+  font-family:var(--serif); font-weight:700; font-size:clamp(1.9rem,4vw,2.7rem);
+  letter-spacing:-.015em; line-height:1.15; margin-bottom:16px;
+}
+.sec-head p{ color:var(--ink-dim); font-size:1.03rem; }
+.sec-tag{
+  display:block; font-family:var(--mono); font-size:.8rem; color:var(--mint);
+  margin-bottom:12px;
+}
+
+/* scroll reveal (single, subtle) */
+.js .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+.js .reveal.in{ opacity:1; transform:none; }
+
+/* ============ ABOUT ============ */
+.about-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:start; }
+@media (max-width:800px){ .about-grid{ grid-template-columns:1fr; gap:40px; } }
+.about h2{ margin-bottom:24px; }
+.about-text p{ color:var(--ink-dim); margin-bottom:18px; font-size:1.04rem; max-width:60ch; }
+.facts{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:8px 26px;
+}
+.fact{ display:flex; justify-content:space-between; gap:20px; padding:17px 0; border-bottom:1px solid var(--line); font-size:.95rem; }
+.fact:last-child{ border-bottom:none; }
+.fact-k{ color:var(--ink-dim); }
+.fact-v{ text-align:right; font-weight:500; }
+
+/* ============ EXPERTISE ============ */
+.domains{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:900px){ .domains{ grid-template-columns:1fr 1fr; } }
+@media (max-width:580px){ .domains{ grid-template-columns:1fr; } }
+.domain{
+  position:relative; overflow:hidden;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:30px 26px; transition:transform .25s, border-color .25s, box-shadow .25s;
+}
+.domain::before{ /* cursor-following spotlight */
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(75,224,179,.16), transparent 70%);
+}
+.domain:hover{ transform:translateY(-5px); border-color:rgba(75,224,179,.5); box-shadow:var(--glow); }
+.domain:hover::before{ opacity:1; }
+.domain h3{ font-family:var(--serif); font-size:1.2rem; font-weight:600; margin-bottom:10px; position:relative; }
+.domain p{ color:var(--ink-dim); font-size:.93rem; margin-bottom:18px; position:relative; }
+.tags{ display:flex; flex-wrap:wrap; gap:8px; position:relative; }
+.tag{ font-family:var(--mono); font-size:.73rem; color:var(--mint); background:var(--mint-soft); padding:4px 11px; border-radius:999px; }
+
+/* ============ TIMELINE ============ */
+.tl-list{ position:relative; padding-left:34px; }
+.tl-list::before{
+  content:''; position:absolute; left:6px; top:8px; bottom:8px; width:2px;
+  background:linear-gradient(var(--mint), var(--iris), transparent);
+}
+.tl-item{ position:relative; display:grid; grid-template-columns:150px 1fr; gap:28px; padding:0 0 40px; }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-item::before{
+  content:''; position:absolute; left:-35px; top:6px; width:14px; height:14px; border-radius:50%;
+  background:var(--bg); border:3px solid var(--mint);
+}
+@media (max-width:600px){ .tl-item{ grid-template-columns:1fr; gap:6px; } }
+.tl-year{ font-family:var(--mono); color:var(--mint); font-size:.9rem; padding-top:2px; }
+.tl-body h3{ font-family:var(--serif); font-size:1.2rem; font-weight:600; margin-bottom:4px; }
+.tl-body .org{ color:var(--iris); font-size:.92rem; margin-bottom:8px; }
+.tl-body p{ color:var(--ink-dim); font-size:.95rem; max-width:60ch; }
+
+/* ============ PROJECTS ============ */
+.filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+.chip{
+  font-family:var(--sans); font-size:.88rem; font-weight:500; cursor:pointer;
+  padding:9px 20px; border-radius:999px; border:1px solid var(--line);
+  background:transparent; color:var(--ink-dim); transition:all .2s;
+}
+.chip:hover{ color:var(--ink); border-color:var(--ink-dim); }
+.chip.active{ background:var(--mint); border-color:var(--mint); color:#04251b; }
+
+.proj-list{ display:flex; flex-direction:column; gap:16px; }
+.proj{
+  display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px 28px; transition:transform .25s, border-color .25s, opacity .3s;
+}
+.proj:hover{ transform:translateX(6px); border-color:rgba(75,224,179,.5); }
+.proj.hide{ display:none; }
+.proj h3{ font-family:var(--serif); font-weight:600; font-size:1.22rem; margin-bottom:6px; }
+.proj p{ color:var(--ink-dim); font-size:.94rem; max-width:58ch; }
+.proj-meta{ font-family:var(--mono); font-size:.78rem; color:var(--mint); background:var(--mint-soft); padding:6px 14px; border-radius:999px; white-space:nowrap; }
+@media (max-width:600px){ .proj{ grid-template-columns:1fr; } .proj-meta{ justify-self:start; } }
+
+/* ============ CONTACT ============ */
+.contact-grid{ display:grid; grid-template-columns:1fr 1.1fr; gap:64px; }
+@media (max-width:800px){ .contact-grid{ grid-template-columns:1fr; gap:40px; } }
+.contact h2{ margin-bottom:28px; }
+.contact-info .item{ margin-bottom:26px; }
+.contact-info .k{ font-family:var(--mono); font-size:.78rem; color:var(--mint); display:block; margin-bottom:6px; }
+.contact-info .v{ font-size:1.05rem; }
+.contact-info a.v{ border-bottom:1px solid var(--line); padding-bottom:2px; transition:color .2s, border-color .2s; }
+.contact-info a.v:hover{ color:var(--mint); border-color:var(--mint); }
+.social{ display:flex; gap:12px; flex-wrap:wrap; margin-top:4px; }
+.social a{
+  color:var(--ink-dim); font-size:.9rem; padding:8px 16px;
+  border:1px solid var(--line); border-radius:999px; transition:all .2s;
+}
+.social a:hover{ color:var(--mint); border-color:var(--mint); background:var(--mint-soft); }
+
+form{
+  display:flex; flex-direction:column; gap:18px;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:30px;
+}
+.field{ display:flex; flex-direction:column; gap:6px; }
+.field label{ font-size:.8rem; color:var(--ink-dim); font-family:var(--mono); }
+.field input, .field textarea{
+  background:var(--bg-2); border:1px solid var(--line); color:var(--ink);
+  padding:13px 15px; font-family:var(--sans); font-size:.96rem; border-radius:10px; resize:vertical;
+  transition:border-color .2s, box-shadow .2s;
+}
+.field input:focus, .field textarea:focus{ outline:none; border-color:var(--mint); box-shadow:0 0 0 3px rgba(75,224,179,.18); }
+.field.invalid input, .field.invalid textarea{ border-color:#ff7a8a; }
+.err{ color:#ff7a8a; font-size:.78rem; min-height:0; }
+.count{ align-self:flex-end; color:var(--ink-dim); font-size:.74rem; font-family:var(--mono); }
+form .btn{ align-self:flex-start; }
+.form-note{ font-size:.8rem; color:var(--ink-dim); }
+.form-note.ok{ color:var(--mint); }
+
+/* ============ FOOTER / TO TOP ============ */
+footer{ border-top:1px solid var(--line); padding:32px 0; }
+.foot-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.foot-row p{ font-size:.84rem; color:var(--ink-dim); }
+
+.to-top{
+  position:fixed; right:22px; bottom:22px; z-index:70;
+  width:46px; height:46px; border-radius:50%; border:1px solid var(--line);
+  background:var(--panel); color:var(--mint); font-size:1.2rem; cursor:pointer;
+  opacity:0; transform:translateY(14px); pointer-events:none;
+  transition:opacity .25s, transform .25s, border-color .2s;
+}
+.to-top.show{ opacity:1; transform:none; pointer-events:auto; }
+.to-top:hover{ border-color:var(--mint); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* ============ FACULTY PROFILE CARD ============ */
+.profile{
+  text-align:center; padding:34px 28px 26px;
+  background:linear-gradient(160deg, rgba(23,35,74,.92), rgba(12,21,48,.92));
+  border:1px solid rgba(75,224,179,.3); border-radius:22px;
+  backdrop-filter:blur(8px); box-shadow:0 30px 70px -30px rgba(0,0,0,.7), var(--glow);
+}
+.avatar{
+  position:relative; width:150px; height:150px; margin:0 auto 20px; border-radius:50%;
+  padding:4px; background:conic-gradient(var(--mint), var(--iris), var(--mint));
+}
+.avatar img, .avatar .initials{
+  position:absolute; inset:4px; width:calc(100% - 8px); height:calc(100% - 8px);
+  border-radius:50%; object-fit:cover;
+}
+.avatar img{ z-index:2; }
+.avatar .initials{
+  display:flex; align-items:center; justify-content:center;
+  background:var(--bg-2); font-family:var(--serif); font-weight:700; font-size:2.8rem; color:var(--mint);
+}
+.profile h2{ font-family:var(--serif); font-size:1.5rem; font-weight:700; margin-bottom:4px; }
+.p-role{ color:var(--ink-dim); font-size:.92rem; margin-bottom:16px; }
+.tags.center{ justify-content:center; margin-bottom:20px; }
+.p-list{ list-style:none; text-align:left; border-top:1px solid var(--line); }
+.p-list li{ display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+.p-list li:last-child{ border-bottom:none; padding-bottom:0; }
+.p-list span{ color:var(--ink-dim); }
+.p-list b{ font-weight:500; text-align:right; }
+.p-list a{ color:var(--mint); }
+
+/* ============ PROJECT CARDS (linked to faculty) ============ */
+.proj{ grid-template-columns:auto 1fr auto; }
+.mini-avatar{
+  display:flex; align-items:center; justify-content:center;
+  width:48px; height:48px; border-radius:50%;
+  background:var(--bg-2); border:2px solid var(--mint);
+  font-family:var(--serif); font-weight:700; color:var(--mint); font-size:1rem;
+}
+.proj-by{ margin-top:12px; font-size:.82rem; color:var(--ink-dim); }
+.proj-by b{ color:var(--ink); font-weight:600; }
+.status{ color:var(--iris); }
+@media (max-width:600px){ .proj{ grid-template-columns:auto 1fr; } .proj-meta{ grid-column:1 / -1; } }
+
+/* ============ HONOR & INLINE LINKS ============ */
+.honor{ grid-column:1 / -1; padding:28px 32px; background:var(--mint-soft); border:1px solid var(--mint); border-radius:var(--radius); }
+.honor h3{ font-family:var(--serif); font-size:clamp(1.25rem,2.4vw,1.6rem); line-height:1.3; margin-bottom:12px; }
+.honor p{ color:var(--ink-dim); max-width:75ch; }
+.honor p + p{ margin-top:10px; }
+.inline-link{ color:var(--mint); text-decoration:underline; text-underline-offset:3px; }
+
+.cv{padding-left:22px;color:var(--ink-dim);overflow-wrap:anywhere}.cv li{margin-bottom:10px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:18px 22px;margin-bottom:14px}
+.box summary{cursor:pointer;font-family:var(--serif);font-size:1.15rem}.box[open] summary{margin-bottom:16px}
+.contact-grid>*{min-width:0}.social a{position:relative;z-index:2;min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header id="header">
+  <nav class="wrap">
+    <a href="#top" class="brand">Rajit<span>.</span>Nair</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#timeline">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#patents">Patents</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="navtoggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">AI &amp; Machine Learning Faculty</p>
+        <h1 class="name">Rajit Nair</h1>
+        <p class="typed-line">I teach and build <span id="typed" class="typed"></span><span class="cursor">|</span></p>
+        <p class="role"><a class="inline-link" href="https://www.linkedin.com/school/13622931/" target="_blank" rel="noopener noreferrer">Senior Assistant Professor</a> and <strong>Program Chair, AI &amp; ML</strong>, working at the intersection of machine learning, applied AI systems, and student research.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">See projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b data-count="16" data-suffix="+">16+</b><span>Years teaching</span></div>
+          <div class="stat"><b data-count="50" data-suffix="+">50+</b><span>Capstones mentored</span></div>
+          <div class="stat"><b data-count="85">85</b><span>Publications</span></div>
+          <div class="stat"><b data-count="19">19</b><span>Patents</span></div>
+        </div>
+      </div>
+
+      <aside class="profile" aria-label="Faculty profile">
+        <div class="avatar">
+          <img src="rajit.jpg" alt="Rajit Nair" onerror="this.remove()">
+          <span class="initials">RN</span>
+        </div>
+        <h2>Dr. Rajit Nair</h2>
+        <p class="p-role"><a class="inline-link" href="https://www.linkedin.com/school/13622931/" target="_blank" rel="noopener noreferrer">Senior Assistant Professor</a> · Program Chair, AIML</p>
+        <div class="tags center">
+          <span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Applied AI</span>
+        </div>
+        <ul class="p-list">
+          <li><span>Teaches</span><b>AIML core courses</b></li>
+          <li><span>Mentors</span><b>Capstones &amp; research</b></li>
+          <li><span>Projects</span><b><a href="#projects">Research work ↓</a></b></li>
+        </ul>
+      </aside>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll to About"><span></span></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="honor reveal">
+        <h3>Honored to be included in Stanford University’s World’s Top 2% Scientists list (published by Elsevier)</h3>
+        <p>This list highlights the top-cited researchers globally based on standardized citation metrics, h-index, and career-long impact across diverse scientific fields.</p>
+        <p>A heartfelt thank you to my co-authors, research scholars, collaborators, and VIT Bhopal University for the continuous support.</p>
+      </div>
+      <div class="about-text reveal">
+        <span class="sec-tag">About</span>
+        <h2>Teaching AI as a practice, not just a subject</h2>
+        <p>Dedicated, accomplished, and research-driven Computer Science Professor and Researcher with more than 16 years of academic excellence and leadership in higher education. Possesses deep technical expertise across Machine Learning, Deep Learning, Data Science, IoT, and Blockchain. Proven track record in curriculum design, high-impact research, patent development, and international conference leadership. Seeking a challenging role as a Researcher to leverage advanced technical skills and academic mentorship for institutional growth and transformative research innovations.</p>
+        <p>Rajit works with students and colleagues to turn machine learning theory into working systems — guiding coursework, mentoring capstone projects, and coordinating the AI &amp; ML program's direction.</p>
+        <p>The focus stays practical: helping learners move from "understanding a model" to "shipping one," while keeping an eye on where the field is headed next.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><span class="fact-k">Role</span><span class="fact-v"><a class="inline-link" href="https://www.linkedin.com/school/13622931/" target="_blank" rel="noopener noreferrer">Senior Assistant Professor</a>, AI &amp; ML</span></div>
+        <div class="fact"><span class="fact-k">Chair role</span><span class="fact-v">AIML Program Chair</span></div>
+        <div class="fact"><span class="fact-k">Focus areas</span><span class="fact-v">Machine Learning, Applied AI</span></div>
+        <div class="fact"><span class="fact-k">Availability</span><span class="fact-v">Academician, Researcher, Trainer, Mentoring &amp; collaborations</span></div>
+        <div class="fact"><span class="fact-k">Based in</span><span class="fact-v">Vellore Institute of Technology (Bhopal)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="expertise" id="expertise">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Expertise</span>
+        <h2>Where the work lives</h2>
+        <p>Core areas across teaching, research, and program leadership. Hover a card to see it light up.</p>
+      </div>
+      <div class="domains">
+        <article class="domain">
+          <h3>Machine Learning</h3>
+          <p>Core ML foundations — supervised, unsupervised, and applied model-building for real datasets.</p>
+          <div class="tags"><span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">Model Eval</span></div>
+        </article>
+        <article class="domain">
+          <h3>Deep Learning</h3>
+          <p>Neural network architectures for vision, language, and structured data problems.</p>
+          <div class="tags"><span class="tag">CNNs</span><span class="tag">Transformers</span><span class="tag">PyTorch</span></div>
+        </article>
+        <article class="domain">
+          <h3>Applied AI Systems</h3>
+          <p>Taking models from notebooks to usable tools — pipelines, deployment, and evaluation.</p>
+          <div class="tags"><span class="tag">MLOps</span><span class="tag">APIs</span><span class="tag">Data Pipelines</span></div>
+        </article>
+        <article class="domain">
+          <h3>Program Chair Duties</h3>
+          <p>Curriculum design, lab planning, and aligning coursework with industry practice.</p>
+          <div class="tags"><span class="tag">Curriculum</span><span class="tag">Labs</span><span class="tag">Assessment</span></div>
+        </article>
+        <article class="domain">
+          <h3>Student Research &amp; Mentoring</h3>
+          <p>Guiding capstone and research projects from idea to working prototype.</p>
+          <div class="tags"><span class="tag">Capstones</span><span class="tag">Research Guidance</span></div>
+        </article>
+        <article class="domain">
+          <h3>Generative AI</h3>
+          <p>Language and image models, prompt design, and responsible use in the classroom.</p>
+          <div class="tags"><span class="tag">LLMs</span><span class="tag">NLP</span><span class="tag">Evaluation</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline" id="timeline">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Experience</span>
+        <h2>Career trajectory</h2>
+        <p>Over 16 years in teaching, research and academic leadership.</p>
+      </div>
+      <div class="tl-list"><div class="tl-item"><div class="tl-year">Present</div><div class="tl-body"><h3>Program Chair &amp; Senior Assistant Professor</h3><div class="org">VIT Bhopal University, Bhopal</div><p>Overseeing academic curriculum, departmental administration, and guiding postgraduate research projects.</p></div></div>
+<div class="tl-item"><div class="tl-year">Sep 2021 – Dec 2021</div><div class="tl-body"><h3>Senior Faculty</h3><div class="org">iNurture Education Solutions Pvt. Ltd., Bangalore</div><p>Delivered advanced technical training and specialized CS curriculum modules.</p></div></div>
+<div class="tl-item"><div class="tl-year">Feb 2018 – Sep 2021</div><div class="tl-body"><h3>Assistant Professor &amp; Programme Leader (CSE)</h3><div class="org">Jagran Lakecity University, Bhopal</div><p>Led academic programs, departmental initiatives, and classroom instruction in core CS domains.</p></div></div>
+<div class="tl-item"><div class="tl-year">May 2017 – Jan 2018</div><div class="tl-body"><h3>Senior Faculty</h3><div class="org">iNurture Education Solutions (in association with Jagran Lakecity University)</div><p>Conducted specialized curriculum delivery for Cloud Technology &amp; Information Security.</p></div></div>
+<div class="tl-item"><div class="tl-year">Sep 2012 – May 2017</div><div class="tl-body"><h3>Assistant Professor</h3><div class="org">Sagar Institute of Science &amp; Technology (SISTec), Bhopal</div><p>Handled core undergraduate and postgraduate teaching, student projects, and departmental coordination.</p></div></div>
+<div class="tl-item"><div class="tl-year">Jan 2007 – Sep 2012</div><div class="tl-body"><h3>Assistant Professor &amp; Training &amp; Placement Officer</h3><div class="org">Bansal College of Engineering, Bhopal</div><p>Delivered engineering coursework and managed campus-wide corporate placement drives.</p></div></div>
+</div>
+      <h2 style="margin:56px 0 20px">Education</h2><ul class="cv"><li>Post-Doctoral Fellow: Lincoln University College, Petaling Jaya, Malaysia (Pursuing)</li><li>Ph.D. in Computer Applications: Maulana Azad National Institute of Technology (MANIT), Bhopal, India (Completed 2022)</li><li>Master of Technology (M.Tech) in Computer Science &amp; Engineering: Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, India (2012)</li><li>Bachelor of Engineering (B.E.) in Computer Science &amp; Engineering: Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, India (2006)</li></ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Projects &amp; work</span>
+        <h2>Research projects and ongoing work</h2>
+        
+      </div>
+      <ul class="cv"><li>Ph.D. Doctoral Research: Gene expression analysis using machine learning and temporal neural networks through histone modifications.</li><li>A hybrid approach to recognize facial images using advanced feature extraction methods.</li><li>Adaptive and Explainable AI for Genomic Sequence Classification.</li><li>Collection of dataset for Gene Expression analysis</li><li>Active ongoing pipeline: Managing 5+ concurrent projects including 4 SCI/Scopus journal communications, and 2 book proposal for authored books.</li></ul>
+    </div>
+  </section>
+
+  <section id="publications"><div class="wrap"><div class="sec-head"><h2>Publications</h2></div><details class="box" open><summary>Journal and conference papers (85)</summary><ol class="cv"><li>Sami A. Morsi, et al., 'A Privacy-Preserving Blockchain and Machine Learning Framework for Secure Next-Generation Genomic Data Analysis', Int. J. Advance Soft Compu. Appl, Vol. 18, No. 1, 2026.</li><li>Theyazn HH Aldhyani, et al., 'AI-Powered Security-Aware Reconfiguration in Cyber-Physical Systems for Smart Healthcare and Energy Domains', Int. J. Advance Soft Compu. Appl, Vol. 18, No. 1, 2026.</li><li>Nizar Alsharif, et al., 'Vertebrae and intervertebral discs' segmentation using deep learning-based model in disability analysis', Frontiers in Medicine, Vol. 13, 1723191, 2026.</li><li>Trapti Sharma, et al., 'A New Approach for Image Security Enhancement Using Ternary Logic Linear Feedback Shift Register for Cryptographic Applications', Advances in Decision Sciences, Vol. 30, No. 3, pp. 184-214, 2026.</li><li>Ahmed A. F. Osman, Ramgopal Kashyap, Rajit Nair, Mosleh Hmoud Al-Adhaileh, 'Predicting Renewable Energy Output using an Advanced Derivative-Oriented Modeling Framework', Engineered Science, 10.30919/es2363, 2026. (SCOPUS)</li><li>Ahmed A. F. Osman, Nesren Farhah, Rajit Nair, Mohammed Awad Mohammed Ataelfadiel, Rami Taha Shehab, 'A Model for the Prediction of Cardiovascular Disease in IoMT Based on AI's Binary and Multi-Class Structures', Fusion: Practice and Applications (FPA), Jan 2026.</li><li>S. R. Seelam, S. Singh, D. G. D., A. Mishra, N. Dhameliya, R. Nair, 'Optimizing Deep Learning Inference for Energy-Constrained IoT Devices in Smart City Environments', 2026 4th International Conference on Inventive Computing and Informatics (ICICI), Bangalore, India, pp. 437-441, 2026. (SCOPUS)</li><li>N. Leburu, R. Nair, 'Trust Infused Coordination Frameworks for Autonomous and Decentralized Computing Environments', 2026 IEEE 6th International Conference on Computing, Power, and Communication Technologies (IC2PCT), Greater Noida, India, pp. 1182-1188, 2026. (SCOPUS)</li><li>Rajib Guha Thakurta, et al., 'Shape-Constrained Segmentation of Anatomical Structures Using Graph-Based Deep Learning in Low-Contrast CT Images', 2026 International Conference on Image Processing and Robotics (ICIPRoB), IEEE, 2026.</li><li>V. G. Yogeshappa, R. Avacharmal, M. Soni, D. Nandan, R. Nair, M. W. P. Maduranga, 'Investigating the Influence of Social Media Health Communities on Treatment Adherence and Patient Empowerment in Diabetes', 2026 International Conference on Image Processing and Robotics (ICIPRoB), Sri Lanka, pp. 1-6, 2026.</li><li>A. J. Abdulhossen, et al., 'Exploring the Role of Computational Thinking in Enhancing Healthcare Education', Trends in Artificial Intelligence, and Computer Engineering (ICAETT 2025), LNNS, Vol. 1867, Springer, 2026. (SCOPUS)</li><li>Sami Morsi, et al., 'Artificial Intelligence driven fault detection and autonomous recovery in zero trust network architectures', Discover Artificial Intelligence, 2026.</li><li>Solaiman Ahamed, et al., 'Blockchain-Enabled AI Framework for Secure and Scalable IoT Data Analytics in Smart Grid System', 2026 IEEE Global Symposium on Emerging and Communication Technologies (GSEACT), 2026.</li><li>Nandakishore Leburu, Rajit Nair, 'Self Healing and Policy Governed Cloud Native Systems for Long Running Distributed Applications', 2026 IEEE Global Symposium on Emerging and Communication Technologies (GSEACT), 2026.</li><li>A. A. F. Osman, R. Kashyap, R. Nair, et al., 'Prediction of Renewable Energy Using an Improved Derivative Model', SN Computer Science, Vol. 6, 1001, 2025. DOI: 10.1007/s42979-025-04547-4.</li><li>S. M. A. Rahman, R. Nair, M. H. Al-Adhaileh, R. Kashyap, M. Botto-Tobar, T. H. Aldhyani, E. Alzain, 'Harnessing Advanced Deep Learning Techniques for Enhanced Accuracy and Efficiency in Arthroplasty', Engineered Science, Vol. 35, 1588, 2025.</li><li>H. Byeon, A. P. Sheetal, M. M. A. Zahra, M. Soni, R. Nair, A. Jain, 'Quantum Computing Approaches for High-Speed Visual Search', 2025 International Conference on Networks and Cryptology (NETCRYPT), IEEE, pp. 1907-1912, 2025.</li><li>A. A. Osman, R. Nair, M. H. Al-Adhaileh, T. H. Aldhyani, S. M. AbdelRahman, S. A. Morsi, 'Deep Learning Approaches for Automated Disease Detection in Agriculture', Fusion: Practice &amp; Applications, Vol. 20, No. 2, 2025.</li><li>R. Nair, K. Nema, M. Aljibawi, B. B. Dash, S. Chowdhury, S. S. Patra, 'Integrating Multi-Source Signals for Enhanced Contactless Human Sensing in Medical Contexts', 2025 6th International Conference for Emerging Technology (INCET), IEEE, pp. 1-8, 2025.</li><li>M. M. A. Zahra, K. Nema, R. Nair, B. B. Dash, S. Chowdhury, S. S. Patra, 'Ensuring Informed Consent and Fair Access to Artificial Intelligence Enhanced Healthcare Services', 2025 6th International Conference for Emerging Technology (INCET), IEEE, pp. 1-8, 2025.</li><li>N. Rathore, G. Soni, B. Khandelwal, R. Kashyap, B. P. Kasaraneni, R. Nair, 'Leveraging AI and Blockchain for Scalable and Secure Data Exchange in IoMT Healthcare Ecosystems', 2025 4th OPJU International Technology Conference (OTCON), IEEE, pp. 1-6, 2025.</li><li>Rajit Nair, et al., 'Exploring Computational Drug Repositioning Strategies for Identifying New Therapeutic Uses', 2025 4th OPJU International Technology Conference (OTCON), IEEE, 2025.</li><li>Bincy Biju, Rajit Nair, 'Hybrid Feature Extractor and Proxy-based Distance learning for Multi-disease Medical Image Classification', 2025 4th OPJU International Technology Conference (OTCON), IEEE, 2025.</li><li>R. R. Maaliw, M. Juad, A. I. Alanssari, Y. B. H. Al-Rubaie, K. A. Jabbar, R. Nair, 'AI-Driven Compression Techniques for Redundancy Removal and Efficient Real-Time Communication in Healthcare Networks', 2025 4th OPJU International Technology Conference (OTCON), IEEE, pp. 1-6, 2025.</li><li>Rahul Rishi Sharma, et al., 'Ethical AI and Data Integrity: Best Practices and Emerging Concerns', 2025 IEEE 5th International Conference on ICT in Business Industry &amp; Government (ICTBIG), IEEE, 2025.</li><li>Sharmila Joseph, et al., 'Machine Learning Algorithms for Enhancing Governance in Blockchain-Based DAOs', 2025 IEEE 5th International Conference on ICT in Business Industry &amp; Government (ICTBIG), IEEE, 2025.</li><li>Jyoti Badge, et al., 'Empowering Clinical Outcomes with AI Powered Innovations in Medical Imaging Diagnostics', 2025 IEEE 5th International Conference on ICT in Business Industry &amp; Government (ICTBIG), IEEE, 2025.</li><li>R. R. Sharma, D. Dixit, N. K. Koduri, S. Kamineni, K. Kasimala, R. Nair, 'AI-Driven Content Curation in Adtech: Enhancing User Engagement Through Personalized Advertising', 2025 IEEE 5th ICTBIG, Indore, India, 2025.</li><li>M. A. Arifin Shawn, N. Begum Asha, D. S. Jatav, R. Nair, 'Federated Cloud Finance Ecosystem for Decentralized Risk Analytics and Sovereign Data Integrity through Cross-Institutional Learning', 2025 IEEE 7th ICCCMLA, Hamburg, Germany, pp. 1-6, 2025. (SCOPUS)</li><li>A. K. Shah, G. Chary Akkenapally, S. Kodela, R. Nair, 'Self-Evolving AI Core Framework for Multimodal Financial Reasoning Using a Transformer-Graph', 2025 IEEE 7th ICCCMLA, Hamburg, Germany, pp. 1-7, 2025. (SCOPUS)</li><li>R. Agarwal, R. Katukam, S. Dey, N. Mukhi, R. Nair, 'Blockchain-Driven Zero Trust Framework for Enhancing Network Security in Distributed Enterprises', 2025 IEEE ICACT, Tirupati, India, pp. 550-555, 2025. (SCOPUS)</li><li>D. P. Guda, et al., 'Multisource Data Fusion with Generative AI: Case Studies in Healthcare, Cybersecurity, and Autonomous Systems', 2025 IEEE ICACT, Tirupati, India, pp. 813-818, 2025. (SCOPUS)</li><li>D. S. Jatav, M. H. Mirza, M. Pal, A. Tripathi, R. Nair, 'Uncovering Latent Behavioral Patterns Using Advanced Clustering in Customer Segmentation', 2025 IEEE ICACT, Tirupati, India, pp. 590-595, 2025. (SCOPUS)</li><li>P. JP, P. Harshavardhanan, R. Nair, 'Enhancing Alzheimer's Disease Diagnosis with Explainable Deep Learning Through a CNN Based Approach Using Grad CAM and LIME', 2025 IEEE ICACT, Tirupati, India, pp. 504-509, 2025. (SCOPUS)</li><li>M. R. Konatham, D. P. Uddandarao, R. K. Vadlamani, R. Nair, 'Optimizing Credit Risk Assessment in Digital Banking Through AI-Driven Predictive Science', 2025 IEEE ICACT, Tirupati, India, pp. 478-483, 2025. (SCOPUS)</li><li>T. Semwal, S. Jain, S. P. Mandhani, H. Semwal, A. Dalvi, R. Nair, 'A Hybrid Lexical-Semantic Approach for Stance Detection', 2025 World Skills Conference on Universal Data Analytics and Sciences (WorldSUAS), Indore, India, pp. 1-8, 2025. (SCOPUS)</li><li>R. Nair, M. H. Mohammed, M. Sharma, J. Badge, S. Dubey, P. Harshavardhanan, 'Bayesian Inference and Hypothesis Driven Methods for Neuroimaging and Biomedical Data Analysis', 2025 WorldSUAS, Indore, India, pp. 1-6, 2025. (SCOPUS)</li><li>S. Joseph, B. A, M. Sharma, J. Badge, R. Nair, 'Hybrid Quantum-Classical Machine Learning for Enhanced Predictive Analytics', 2025 WorldSUAS, Indore, India, pp. 1-6, 2025. (SCOPUS)</li><li>K. Sharma, R. Singh, M. Rai, N. Kumar, A. Pant, R. Nair, 'AI-Driven Multi-Disease Prediction Using Deep Learning and Machine Learning Model', 2025 IEEE 4th AIC, Gwalior, India, pp. 128-133, 2025. (SCOPUS)</li><li>A. Baseera, J. M. Scaria, A. Trivedi, T. Sharma, A. M. Yadav, R. Nair, 'Exploring Ethical Dimensions of Employing Artificial Intelligence Algorithms in Healthcare Environments', 2024 IEEE 4th ICTBIG, pp. 1-9, IEEE, 2024.</li><li>S. Dubey, S. Singh, S. Dubey, R. Nair, R. Sharma, 'Magnetic Resonance Image Analysis: A Healthcare System', 2024 IEEE 4th ICTBIG, pp. 1-5, IEEE, 2024.</li><li>P. Tyagi, A. Bhatt, A. Agarwal, K. Sharma, R. Nair, 'Enhancing Data Integrity: Enforcing Ownership and Authorization Protocols in Machine Learning Model Development', 2024 IEEE 4th ICTBIG, pp. 1-7, IEEE, 2024.</li><li>A. Baseera, J. M. Scaria, S. Joseph, R. Kashyap, R. Nair, 'Developing Advanced Biomedical Sensors for Real-Time Health Monitoring in IoT-Based Healthcare Systems', International Conference on Applied Technologies, pp. 88-107, Springer, 2024.</li><li>Y. A. Adi, M. K. Jameel, M. A. Mustafa, E. A. Kanani, H. A. Sabah, R. J. Mohammed, R. Nair, 'Detection of Gliomas Using a Novel Attention UNet-Based Deep Learning Model', International Conference on Data Science and Big Data Analysis, pp. 697-712, Springer, 2024.</li><li>R. D. Hashim, M. K. Jameel, M. A. Mustafa, E. A. Kanani, J. A. Jasim, Z. R. Abdulsada, R. Nair, 'Artificial Intelligence-Based Model for the Early Detection of COVID-19 Through Medical Images', International Conference on Data Science and Big Data Analysis, pp. 801-816, Springer, 2024.</li><li>M. M. Abdulhasan, H. Alchilibi, M. A. Mohammed, R. Nair, 'Real-Time Sentiment Analysis and Spam Detection Using Machine Learning and Deep Learning', Data Science and Big Data Analytics (IDBA 2023), Springer, 2024. DOI: 10.1007/978-981-99-9179-2_39.</li><li>A. Sharma, et al., 'Rose Plant Disease Detection Using Image Processing and Machine Learning', International Conference on Applied Technologies (ICAT 2023), CCIS, Vol. 2050, Springer, 2024.</li><li>B. M. Sharma, D. K. Verma, K. D. Raghuwanshi, S. Dubey, R. Nair, S. Malviya, 'Generic Framework of New Era Artificial Intelligence and Its Applications', ICAT 2023, CCIS, Vol. 2049, Springer, 2024.</li><li>S. Mitra, P. Mohan Pandey, V. Pandey, T. Sharma, R. Nair, 'A Fine-Tuned Transfer Learning Approach for Parkinson’s Disease Detection on New Hand PD Dataset', ICAT 2023, CCIS, Vol. 2050, Springer, 2024.</li><li>S. Jain, G. P. Dubey, D. K. Mishra, T. Pandey, A. Giri, R. Nair, 'Navigating the Chatbot Terrain: AI-Driven Conversational Interfaces', ICAT 2023, CCIS, Vol. 2049, Springer, 2024.</li><li>H. Byeon, R. Nair, V. Mahalakshmi, M. I. Khalaf, B. Kaushik, M. Shabaz, 'Enhancing Medical Image-Based Diagnostics Through the Application of Convolutional Neural Networks Techniques', 2024 Third ICDCECE, Ballari, India, pp. 1-6, 2024.</li><li>G. M. Ramadan, M. Salem, A. I. Alanssari, T. Muayad Abdullah, R. Nair, 'Brain Abnormality Detection and Analysis through Tissues Detection and Segmentation in Magnetic Resonance Imaging of the Brain', 2023 CICTN, Ghaziabad, India, pp. 681-684, 2023.</li><li>R. Nair, A. A. Fadhil, M. M. Hamed, A. H. O. Al Mansor, 'Spine Surgery Uses of Artificial Learning and Machine Learning: A LDH Treatment', 2023 IEEE DISCOVER, Mangalore, India, pp. 238-243, 2023.</li><li>S. Malviya, S. Dubey, D. K. Verma, A. Sharma, R. Nair, P. S. Chauhan, 'Natural Language Processing to Improve Optimal Customized Treatment in Clinical Decision Support Systems', 2023 IEEE ICTBIG, Indore, India, pp. 1-6, 2023.</li><li>R. Nair, M. M. Abdulhasan, H. H. Khalaf, A. M. Shareef, 'A deep learning-based model for mutation rate prediction of COVID-19 using genomic sequences', 2023 7th ICIIP, Solan, India, pp. 759-764, 2023.</li><li>Sayed Sayeed Ahmad, et al., 'Hybrid recommender system for mental illness detection in social media using deep learning techniques', Computational Intelligence and Neuroscience, Vol. 2023, Article ID 8110588, 2023.</li><li>Rajit Nair, 'Unraveling the Decision-making Process Interpretable Deep Learning IDS for Transportation Network Security', Journal of Cybersecurity and Information Management, Vol. 12, No. 2, pp. 69-82, 2023.</li><li>Rajit Nair, et al., 'Analysis and Evaluation for Segmentation of Cancer in Multi-parametric Prostate MRI', International Conference on Machine Intelligence and Smart Systems, Springer Cham, 2023.</li><li>M. Agrawal, P. K. Shukla, R. Nair, A. Nayyar, M. Masud, 'Stock Prediction Based on Technical Indicators Using Deep Learning Model', CMC-Computers, Materials &amp; Continua, 70(1), 287–304, 2022. (SCI/Scopus)</li><li>R. Nair, M. Ragab, O. A. Mujallid, K. A. Mohammad, R. F. Mansour, G. K. Viju, 'Impact of Wireless Sensor Data Mining with Hybrid Deep Learning for Human Activity Recognition', Wireless Communications and Mobile Computing, 2022. (SCI Journal)</li><li>R. Nair, S. N. Zafrullah, P. Vinayasree, P. Singh, M. M. A. Zahra, T. Sharma, F. Ahmadi, 'Blockchain-Based Decentralized Cloud Solutions for Data Transfer', Computational Intelligence and Neuroscience, 2022: 8209854, 2022. (SCI Journal)</li><li>Rajit Nair, et al., 'Predicting the Death Rate Around the World Due to COVID-19 Using Regression Analysis', IJSIR, Vol. 13, No. 2, pp. 1-13, 2022. (Scopus)</li><li>Rajit Nair, et al., 'Optimizing the Performance of IoT Using FPGA as Compared to GPU', IJGHPC, Vol. 14, No. 1, pp. 1-15, 2022. (Scopus/WoS)</li><li>Tripti Sharma, Archana Balyan, Rajit Nair, Paras Jain, Shivam Arora, Fardin Ahmadi, 'ReLeC: A Reinforcement Learning-Based Clustering-Enhanced Protocol for Efficient Energy Optimization in Wireless Sensor Networks', Wireless Communications and Mobile Computing, Vol. 2022, Article ID 3337831, 2022. (SCI Journal)</li><li>T. H. H. Aldhyani, R. Nair, E. Alzain, H. Alkahtani, D. Koundal, 'Deep Learning Model for the Detection of Real Time Breast Cancer Images Using Improved Dilation-Based Method', Diagnostics, 12, 2505, 2022.</li><li>R. Kashyap, R. Nair, S. M. P. Gangadharan, M. Botto-Tobar, S. Farooq, A. Rizwan, 'Glaucoma Detection and Classification Using Improved U-Net Deep Learning Model', Healthcare, 10, 2497, 2022.</li><li>R. I. Doewes, R. Nair, T. Sharma, 'Diagnosis of COVID-19 through blood sample using ensemble genetic algorithms and machine learning classifier', World Journal of Engineering, 2021. (Scopus)</li><li>R. Nair, S. Vishwakarma, M. Soni, T. Patel, S. Joshi, 'Detection of COVID-19 cases through X-ray images using hybrid deep neural network', World Journal of Engineering, 2021.</li><li>Rajit Nair, Adi Alhudhaif, Deepika Koundal, Rumi Iqbal Doewes, Preeti Sharma, 'Detection of COVID-19 through Artificial Intelligence with the use of Pulmonary CT scans', Turkish Journal of Electrical Engineering &amp; Computer Sciences, Oct 2021. (SCI Journal)</li><li>D. Dangi, D. K. Dixit, A. Bhagat, R. Nair, N. Verma, 'Analyzing the Sentiments by Classifying the Tweets Based on COVID-19 Using Machine Learning Classifiers', 2021 IEEE TRIBES, pp. 1-6, 2021. (Scopus)</li><li>S. Gomathi, R. Kohli, M. Soni, G. Dhiman, R. Nair, 'Pattern analysis: predicting COVID-19 pandemic in India using AutoML', World Journal of Engineering, 2020. (Scopus)</li><li>Paper: 'Detection of sleep apnea through heart rate signal using Convolutional Neural Network', International Journal of Pharmaceutical Research, Dec 2020. (Scopus)</li><li>R. Nair, S. Gupta, M. Soni, P. K. Shukla, G. Dhiman, 'An approach to minimize the energy consumption during blockchain transaction', Mater. Today Proc., Elsevier, 2020. (Scopus)</li><li>R. Nair, D. K. Singh, Ashu, S. Yadav, S. Bakshi, 'Hand Gesture Recognition system for physically challenged people using IoT', 2020 6th ICACCS, Coimbatore, India, pp. 671-675, 2020. (Scopus)</li><li>Rajit Nair, Vaibhav Jain, Preeti Sharma Nair, 'Enhancing the performance measure of sentiment analysis through deep learning approach', International Journal of Computing and Digital Systems, 10: 2-8, University of Bahrain, July 2020. (Scopus)</li><li>Rajit Nair and Amit Bhagat, 'Genes expression classification through Histone Modification using Temporal Neural Network', Recent Patents on Computer Science, 12: 1, 2019. (Scopus)</li><li>Rajit Nair and Amit Bhagat, 'Genes Expression Classification using Improved Deep Learning Method', International Journal on Emerging Technologies, 10(3): 64-68, 2019. (Scopus)</li><li>Paper: 'Classification of images through Machine Learning Algorithms', International Journal of Management, Technology and Engineering, Vol. 9, No. 3, March 2019.</li><li>Paper: 'An Efficient Approach for Sentiment Analysis Using Regression Analysis Technique', International Journal of Computer Sciences and Engineering, Vol. 7, Issue 3, March 2019.</li><li>Paper: 'Feature Selection Method to Improve The Accuracy of Classification Algorithm', International Journal of Innovative Technology and Exploring Engineering, Vol. 8, Issue 6, March 2019. (Scopus)</li><li>Paper: 'Improved Performance of Machine Learning Algorithms via Ensemble Learning Methods of Sentiment Analysis', International Journal on Emerging Technologies, July 2019. (Scopus)</li><li>Paper: 'A Life-Cycle on Processing Large Dataset – LCPL', International Journal of Computer Applications, Vol. 179, pp. 27-34, June 2018.</li><li>Paper: 'A survey on IoT (Internet of Things) emerging technologies and its application', International Journal of End-User Computing and Development, IGI publication, Dec 2018.</li><li>Paper: 'Analysis of Image Compression Using BTC - PF Algorithm for Random Color Image', International Journal of Computer Systems, Vol. 4, No. 2, Feb 2017.</li><li>Paper: 'Multi-Cryptosystem based Privacy-Preserving Public Auditing for Regenerating Code based Cloud Storage', International Journal of Computer Applications, Vol. 155, No. 10, Dec 2016.</li></ol></details><details class="box"><summary>Books and book chapters (13)</summary><ol class="cv"><li>Rajit Nair, 'FPGA Algorithms and Applications for the IoT', IGI Global, 2020. DOI: 10.4018/978-1-5225-9806-0.</li><li>Botto Tobar, M., Gómez, O.S., Lozada, R., Díaz Cadena, A., Nair, R., Luna-Encalada, W. (Eds.), 'Trends in Artificial Intelligence, and Computer Engineering', Proceedings of ICAETT 2025, Volume 1, Springer Cham, 2020. DOI: 10.1007/978-3-032-19913-3.</li><li>Botto Tobar, M., et al. (Eds.), 'Trends in Artificial Intelligence, and Computer Engineering', Proceedings of ICAETT 2025, Volume 2, Springer Cham, 2020. DOI: 10.1007/978-3-032-19382-7.</li><li>Book Chapter: 'An application of Big Data Analytics in Road Transportation', in Handbook of Research on Pattern Engineering System Development for Big Data Analytics, IGI Global, April 2018. (Scopus)</li><li>Book Chapter: 'Clustering Using the BrainStorm Algorithm in Data Analytics', in Computer Science Advances: Research and Applications, Nova Publishers, ISBN: 978-1-53614-844-2, March 2019. (Scopus)</li><li>Rajit Nair and Amit Bhagat, 'An Application of Blockchain in Stock Market', Transforming Businesses With Bitcoin Mining and Blockchain Applications, IGI Global, 2020, pp. 103-118. DOI: 10.4018/978-1-7998-0186-3.ch006.</li><li>Rajit Nair and Amit Bhagat, 'Healthcare Information Exchange through Blockchain-Based Approaches', Transforming Businesses with Bitcoin Mining and Blockchain Applications, IGI Global, 2020, pp. 234-246. DOI: 10.4018/978-1-7998-0186-3.ch014.</li><li>Rajit Nair and Amit Bhagat, 'An Introduction to Clustering Algorithms in Big Data', Encyclopedia of Information Science and Technology, Fifth Edition, IGI Global, 2021, pp. 559-576. DOI: 10.4018/978-1-7998-3479-3.ch040.</li><li>Rajit Nair, Preeti Sharma, Dileep Singh, 'Security Attacks in the Internet of Things', Wiley, 2020. DOI: 10.1002/9781119670087.ch14.</li><li>Sharma P., Nair R., Dwivedi V., 'Power Consumption Reduction in IoT Devices Through Field-Programmable Gate Array with Nanobridge Switch', Mobile Radio Communications and 5G Networks, LNNS, vol. 140, Springer, Singapore, 2021. (Scopus)</li><li>Book Chapter: 'Emotion Prediction through EEG Recordings Using Computational Intelligence', Computational Intelligence for Information Retrieval, November 2021.</li><li>Shrivastava N., Bhagat A., Nair R., 'Graph Powered Machine Learning in Smart Sensor Networks', Smart Sensor Networks, Studies in Big Data, vol. 92, Springer, Cham, 2022. DOI: 10.1007/978-3-030-77214-7_9.</li><li>Rajit Nair, Ramgopal Kashyap, Preeti Sharma Nair, 'Quantum Supremacy and the Advancements in Quantum', Trends in Computer Engineering, Data Science and Artificial Intelligence, Proceedings of ICAETT 2024, Vol. 2, 2026, p. 19.</li></ol></details></div></section>
+<section id="patents"><div class="wrap"><div class="sec-head"><h2>Patents (19)</h2></div><ol class="cv"><li>USA Utility Patent: SYSTEM AND METHOD FOR COST-AWARE AUTOSCALING OF ARTIFICIAL INTELLIGENCE WORKLOADS USING PREDICTIVE QUEUING MODELS (Ref No: 19/388,881).</li><li>USA Utility Patent: SYSTEM AND METHOD FOR AI SAFETY RED-TEAMING WITH POLICY FUZZING AND ADVERSARIAL PROMPTING (Ref No: 19/388,755).</li><li>Indian Design Patent (Granted): SMART SLEEP QUALITY MONITORING DEVICE (Grant No: 455438-001).</li><li>Indian Design Patent (Granted): SMART SPECTACLE FOR VISUALLY CHALLENGED PERSONS (App No: 372607-001).</li><li>Indian Design Patent (Granted): MACHINE LEARNING VOICE ASSISTED MEDICAL DEVICE FOR DEAF PEOPLE (App No: 378917-001).</li><li>Indian Design Patent (Granted): Device for detecting depression using bio markers (App No: 378917-001).</li><li>Indian Patent (Published): A SYSTEM FOR DETECTING DEPRESSION USING VOICE BIOMARKERS (App No: 202321002998).</li><li>Indian Patent (Published): A MACHINE LEARNING SYSTEM FOR PLANT DISEASE DETECTION AND A METHOD THEREOF (App No: 202311007757).</li><li>Indian Patent (Published): A BLOCKCHAIN-BASED INTERFACE FOR SECRET REMOTE COMMUNICATION THROUGH A SMARTPHONE USING WIRELESS SENSOR NETWORK (App No: 202221002466).</li><li>Indian Patent (Published): Method for predicting disease using machine learning (App No: 202011032563).</li><li>South African Patent (Granted): An Artificial Intelligence approach to predict the COVID-19 through Images (App No: 2023/02844).</li><li>Australian Patent (Granted): A regression analysis based system for sentiment analysis and a method thereof (App No: 2021101792).</li><li>Australian Patent (Granted): Distributed frameworks for health care information exchange using Blockchain Technology (App No: 2021102488).</li><li>Australian Patent (Granted): Method for Minimizing the Specific Absorption Values of the Multi-Homed Heterogeneous Wireless Devices (App No: 2020102248).</li><li>Australian Patent (Granted): Packet Delay and Bandwidth Consideration for Real-time and Non-real-time Applications for QoS Oriented Network Selection in IEEE 802.16e WiMAX Networks (App No: 2020102588).</li><li>Australian Patent (Granted): METHOD FOR DOPING KNOWLEDGE APPLICATION FOR SPORT ATHLETES AS A MEDIA FOR PREVENTING DOPING USAGE (App No: 2021103478).</li><li>Australian Patent (Granted): A decentralized Blockchain-based application for stock market exchange (App No: 2021105826).</li><li>Australian Patent (Granted): Ensemble Deep Learning Approach for Genes Expression Classification (App No: 2021105093).</li><li>Australian Patent (Granted): Power Consumption Reduction in IoT sensor devices through FPGA and Nano Bridge Switch (App No: 2021103380).</li></ol></div></section>
+<section id="achievements"><div class="wrap"><div class="sec-head"><h2>Honours and academic work</h2></div><details class="box" open><summary>Honours, awards and recognitions</summary><ul class="cv"><li>Eminent Researcher of the Year 2022: Awarded by Shikshak Samman 2022 from Nikhil Bharat Shiksha Parishad (NBSP) – Empanelled under NITI Aayog, Ministry of Social Justice &amp; Empowerment, Ministry of Women &amp; Child Development, MSME Govt. of India.</li><li>100 Percent Result Award in Srijan 2013-14: Awarded for achieving 100% academic pass result.</li><li>Star Performance Award (2014-15): Recognized for outstanding organizational contribution across the Sagar Group of Institutions.</li><li>Student Choice Award (2015-16 &amp; 2016-17): Awarded consecutively at SISTec Gandhi Nagar for teaching excellence.</li><li>GATE Qualified: Scored 88.2 percentile on the very first attempt (2006).</li><li>Microsoft Certified: Azure AI Fundamentals: Earned professional credential in January 2022.</li><li>NEP 2020 Orientation &amp; Sensitization Programme; NPTEL Certificate of Appreciation as Recognized Mentor.</li><li>Active reviewer for prestigious SCI journals including Journal of Big Data and Journal of Fuzzy and Intelligent Systems.</li><li>CSI Student Chapter Coordinator; assisted HCL in the installation and setup of BHEL Bhopal Computer Lab.</li><li>Invited speaker for ATAL Program organized by AICTE Training and Learning (ATAL) Academy</li></ul></details><details class="box"><summary>Keynotes and session chair roles</summary><ul class="cv"><li>International Keynote Speaker: International Conference on Sports, Accessibility, Physical Education, Technology Innovation, Disability Inclusion and Action (ST), Indonesia (23–24 August 2025).</li><li>Session Chair: 2nd Conference of LGPR (Lincoln Global Postdoctoral &amp; Researcher Programme), Lincoln University College, Petaling Jaya, Malaysia (December 2025).</li><li>Session Chair: 2025 IEEE International Conference on ICT in Business, Industry and Government (ICTBIG), Symbiosis University of Applied Sciences, Indore (12–13 December 2025).</li><li>Session Chair: 6th International Conference of Emerging Technologies (INCET), AICTE-sponsored and IEEE Bangalore Section, Jain College of Engineering, Belagavi, Karnataka.</li><li>Session Chair: International Conference ICTBIG 2023, Symbiosis University of Applied Sciences, Indore (8–9 December 2023).</li><li>Jury Member: Lakecity Hackathon, Jagran Lakecity University, Bhopal (29–30 April 2024).</li></ul></details><details class="box"><summary>Invited lectures and media</summary><ul class="cv"><li>Resource Person: 5-Day FDP on 'Research in Machine Learning and Deep Learning', Kamla Institute, Hyderabad.</li><li>Resource Person: AICTE-ISTE 6-Day Induction Refresher Program on 'Research Methodology', SSSUTMS, Sehore (9–15 March 2021).</li><li>Resource Person: AICTE-ISTE 5-Day Induction Refresher Program on 'Machine Learning', Rabindranath Tagore University, Bhopal (23–28 March 2021).</li><li>Resource Person: Special session on 'Blockchain Technology', Rabindranath Tagore University, Bhopal.</li><li>Expert Speaker: SAGE Talk on 'Research Methodology' organized by SIRT Bhopal.</li><li>Online Lectures: Created and hosted comprehensive educational video lectures on Data Science and Machine Learning via click4learning and YouTube (e.g., <a class="inline-link" href="https://www.youtube.com/watch?v=ggKQ1dhZnW4" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ggKQ1dhZnW4</a>, <a class="inline-link" href="https://www.youtube.com/watch?v=-jXm8Lzd-KQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=-jXm8Lzd-KQ</a>).</li></ul></details><details class="box"><summary>Certifications</summary><ul class="cv"><li>Coursera / DeepLearning.AI Specialization in Deep Learning (5 Course Series)</li><li>Coursera Specialization in Blockchain Technologies (4 Course Series)</li><li>Coursera / IBM: Advanced Machine Learning and Signal Processing</li><li>Coursera Specialization in Machine Learning (4 Course Series)</li><li>Coursera: Neural Networks and Deep Learning</li><li>Coursera: Deep Learning Specialization</li><li>Coursera: Applied Data Science with Python</li><li>Coursera: Machine Learning Case Studies and Applications</li><li>Microsoft Certification in Azure AI Fundamentals</li></ul></details><details class="box"><summary>Workshops and FDPs</summary><ul class="cv"><li>Attended multiple National Workshops organized by IITs, NITs, and premier institutions on Big Data, Hadoop, Android Development, and Cloud Computing.</li><li>Executive Workshop Certification in Blockchain Technology conducted by RGPV Bhopal.</li><li>Successfully completed more than 10 AICTE / institutional FDPs across top engineering institutes in India.</li></ul></details><details class="box"><summary>Technical skills</summary><ul class="cv"><li>Research &amp; Core Domains: Machine Learning, Deep Learning, Data Science, Internet of Things (IoT), Blockchain, Big Data Analytics, Neural Networks</li><li>Programming Languages: Python, C, C++</li><li>Operating Systems: Linux (Ubuntu), Microsoft Windows</li><li>Academic Leadership: Curriculum &amp; Syllabus Design, Discussion Section Structuring, Course Project Mentorship, Academic Administration, Accreditation Compliance, Lab Setup Architecture</li></ul></details><details class="box"><summary>Professional strengths</summary><ul class="cv"><li>Over 16 years of teaching and research excellence in Computer Science and Engineering.</li><li>In-depth knowledge of latest cutting-edge IT technologies and methodologies.</li><li>Proven ability to convey complex technical concepts clearly and precisely.</li><li>Expertise in course and syllabus development, evaluation structures, and grading policies.</li><li>Demonstrated track record of delivering learning materials via audio, visual, and case study formats.</li><li>Strong collaborative leadership, university guideline compliance, and time-bound curriculum execution.</li></ul></details></div></section>
+<!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <span class="sec-tag">Connect</span>
+        <h2>Let's talk</h2>
+        <div class="item">
+          <span class="k">Email</span>
+          <a class="v" href="mailto:rajit.nair@vitbhopal.ac.in">rajit.nair@vitbhopal.ac.in</a>
+        </div>
+        <div class="item">
+          <span class="k">Location</span>
+          <span class="v">VIT Bhopal University</span>
+        </div>
+        <div class="item">
+          <span class="k">Memberships</span>
+          <span class="v">Senior IEEE Member, ISTE</span>
+        </div>
+        <div class="item">
+          <span class="k">Network</span>
+          <div class="social">
+            <a href="https://www.linkedin.com/in/dr-rajit-nair-367475220" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://scholar.google.com/citations?user=PaixBIAAAAAJ&amp;hl=en" rel="noopener noreferrer">Google Scholar</a>
+            <a href="https://orcid.org/0000-0002-4564-0920" rel="noopener">ORCID</a>
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=57203125821" rel="noopener">Scopus</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="contactForm" class="reveal" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name">
+          <small class="err" id="err-name"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <small class="err" id="err-email"></small>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" maxlength="500"></textarea>
+          <small class="count" id="count">0 / 500</small>
+          <small class="err" id="err-message"></small>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-note" id="formNote">Sending opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <p>Rajit Nair — AI &amp; ML Faculty</p>
+    <p>© 2026 All rights reserved</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+'use strict';
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Mobile nav ---------- */
+const toggle = $('#navtoggle');
+const links  = $('#navlinks');
+function closeNav(){
+  links.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+});
+$$('a', links).forEach(a => a.addEventListener('click', closeNav));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+
+/* ---------- Scroll: header, progress bar, to-top ---------- */
+const header   = $('#header');
+const progress = $('#progress');
+const toTop    = $('#toTop');
+
+function onScroll(){
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  header.classList.toggle('scrolled', y > 20);
+  progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+  toTop.classList.toggle('show', y > 600);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ---------- Active nav link ---------- */
+const navAnchors = $$('a', links);
+const sections = navAnchors
+  .map(a => $(a.getAttribute('href')))
+  .filter(Boolean);
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      navAnchors.forEach(a =>
+        a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => spy.observe(s));
+
+/* ---------- Scroll reveal ---------- */
+const revealObs = new IntersectionObserver((entries, obs) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+$$('.reveal').forEach(el => revealObs.observe(el));
+// safety net: never leave content hidden
+setTimeout(() => $$('.reveal').forEach(el => el.classList.add('in')), 3000);
+
+/* ---------- Typing effect ---------- */
+const phrases = [
+  'machine learning systems.',
+  'deep neural networks.',
+  'applied AI tools.',
+  'the next AI engineers.'
+];
+const typedEl = $('#typed');
+let pi = 0, ci = 0, deleting = false;
+
+function type(){
+  const word = phrases[pi];
+  if (reduceMotion) { typedEl.textContent = word; return; }
+  typedEl.textContent = word.slice(0, ci);
+  let delay = deleting ? 35 : 75;
+
+  if (!deleting && ci === word.length) { deleting = true; delay = 1600; }
+  else if (deleting && ci === 0)       { deleting = false; pi = (pi + 1) % phrases.length; delay = 350; }
+  else ci += deleting ? -1 : 1;
+
+  setTimeout(type, delay);
+}
+type();
+
+/* ---------- Count-up stats ---------- */
+const counters = $$('[data-count]');
+counters.forEach(c => { if (!reduceMotion) c.textContent = '0'; });
+const countObs = new IntersectionObserver((entries, obs) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    const end = +el.dataset.count;
+    const suffix = el.dataset.suffix || '';
+    if (reduceMotion) { el.textContent = end + suffix; obs.unobserve(el); return; }
+    const t0 = performance.now(), dur = 1400;
+    (function step(now){
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * eased) + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+    obs.unobserve(el);
+  });
+}, { threshold: 0.6 });
+counters.forEach(c => countObs.observe(c));
+
+/* ---------- Expertise card spotlight ---------- */
+$$('.domain').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* ---------- Project filter ---------- */
+const chips = $$('.chip');
+const projects = $$('.proj');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  chips.forEach(c => c.classList.toggle('active', c === chip));
+  const f = chip.dataset.filter;
+  projects.forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.cat !== f));
+}));
+
+/* ---------- Contact form ---------- */
+const form = $('#contactForm');
+const note = $('#formNote');
+const msg  = $('#message');
+const count = $('#count');
+const TO_EMAIL = 'rajit.nair@vitbhopal.ac.in'; 
+msg.addEventListener('input', () => { count.textContent = `${msg.value.length} / 500`; });
+
+function setError(id, text){
+  const input = $('#' + id);
+  $('#err-' + id).textContent = text;
+  input.parentElement.classList.toggle('invalid', !!text);
+  return !text;
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#name').value.trim();
+  const email = $('#email').value.trim();
+  const message = msg.value.trim();
+
+  const okName = setError('name', name ? '' : 'Please enter your name.');
+  const okEmail = setError('email',
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Enter a valid email address.');
+  const okMsg = setError('message',
+    message.length >= 10 ? '' : 'Message should be at least 10 characters.');
+
+  if (!(okName && okEmail && okMsg)) {
+    note.classList.remove('ok');
+    note.textContent = 'Fix the highlighted fields and try again.';
+    return;
+  }
+
+  const subject = encodeURIComponent(`Website message from ${name}`);
+  const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+  window.location.href = `mailto:${TO_EMAIL}?subject=${subject}&body=${body}`;
+
+  note.classList.add('ok');
+  note.textContent = 'Thanks! Your email app should open with the message ready to send.';
+  form.reset();
+  count.textContent = '0 / 500';
+});
+
+/* ---------- Hero neural-network canvas ---------- */
+(function network(){
+  const canvas = $('#net');
+  const ctx = canvas.getContext('2d');
+  const mouse = { x: -9999, y: -9999 };
+  let w, h, dpr, nodes = [];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(28, Math.min(90, Math.floor((w * h) / 16000)));
+    nodes = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+      r: Math.random() * 1.8 + 1
+    }));
+  }
+
+  const LINK = 130, MOUSE_R = 170;
+
+  function frame(){
+    ctx.clearRect(0, 0, w, h);
+
+    for (const n of nodes) {
+      if (!reduceMotion) { n.x += n.vx; n.y += n.vy; }
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+    }
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.strokeStyle = `rgba(139,140,255,${(1 - d / LINK) * .35})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      // mouse links
+      const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (dm < MOUSE_R) {
+        ctx.strokeStyle = `rgba(75,224,179,${(1 - dm / MOUSE_R) * .7})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        if (!reduceMotion) { a.x += (mouse.x - a.x) * .004; a.y += (mouse.y - a.y) * .004; }
+      }
+      ctx.fillStyle = dm < MOUSE_R ? '#4be0b3' : '#8b8cff';
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const hero = canvas.parentElement;
+  hero.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  window.addEventListener('resize', resize);
+
+  resize();
+  frame();
+})();
+
+</script>
+</body>
+</html>
